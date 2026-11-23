@@ -1,5 +1,3 @@
-# API Reference
-
 ## PyOpenALSoft
 
 `PyOpenALSoft` is a Python wrapper for OpenAL Soft that provides audio playback, device management, audio decoding, streaming, and 3D spatial audio functionality.
