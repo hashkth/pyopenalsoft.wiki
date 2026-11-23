@@ -305,36 +305,40 @@ The following example demonstrates the general initialization and playback workf
 import pyopenalsoft as al
 
 # Initialize OpenAL Soft
-if not al.init():
-    raise RuntimeError("Failed to initialize OpenAL Soft")
+al.init()
 
-try:
-    # Open the default audio device
-    device = al.Device()
+# Open the default audio device
+device = al.Device()
 
-    # Create an OpenAL context
-    context = al.Context(device)
+# Create an OpenAL context
+context = al.Context(device)
 
-    # Load audio data
-    audio = al.AudioData("audio.wav")
+# Load audio data
+audio = al.AudioData("audio.wav")
 
-    # Create an OpenAL buffer
-    buffer = al.Buffer(audio)
+# Create an OpenAL buffer
+buffer = al.Buffer(audio)
 
-    # Create an audio source
-    source = al.Source()
-    source.buffer = buffer
+# Create an audio source
+source = al.Source()
+source.buffer = buffer
 
-    # Configure playback
-    source.gain = 1.0
-    source.pitch = 1.0
-    source.looping = False
+# Configure playback
+source.gain = 1.0
+source.pitch = 1.0
+source.looping = True
 
-    # Play audio
-    source.play()
+# Play audio
+source.play()
 
-finally:
-    al.shutdown()
+# Wait for user to interrupt playback
+input("Press Enter...")
+
+# Explicitly free resources
+del source, buffer, audio, device, context
+
+# Shutdown
+al.shutdown()
 ```
 
 ---
